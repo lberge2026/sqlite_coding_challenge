@@ -21,3 +21,19 @@ SELECT
     LIMIT 5;
 
 -- ============================================================
+-- TASK 2 — Total Revenue by Product Category (all orders)
+-- ============================================================
+-- Line total derived at item level: quantity × unit_price.
+-- All order statuses are included in this primary version.
+-- ============================================================
+ 
+SELECT
+    p.category,
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
+FROM order_items  oi
+JOIN products     p  ON p.id = oi.product_id
+GROUP BY p.category
+ORDER BY revenue DESC;
+
+-- ============================================================
+
