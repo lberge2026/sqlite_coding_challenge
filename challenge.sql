@@ -30,8 +30,8 @@ SELECT
 SELECT
     p.category,
     ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
-FROM order_items  oi
-JOIN products     p  ON p.id = oi.product_id
+FROM order_items oi
+JOIN products p ON p.id = oi.product_id
 GROUP BY p.category
 ORDER BY revenue DESC;
 
@@ -68,4 +68,19 @@ WHERE loyalty_level = 'Gold'
 GROUP BY city
 ORDER BY gold_customer_count DESC, city ASC;
  
+-- ============================================================
+-- TASK 4 (Extension) — Full Loyalty Distribution by City
+-- ============================================================
+-- Shows Gold / Silver / Bronze counts per city side by side
+-- to reveal geographic loyalty patterns.
+-- ============================================================
  
+SELECT
+    city,
+    SUM(CASE WHEN loyalty_level = 'Gold'   THEN 1 ELSE 0 END) AS gold,
+    SUM(CASE WHEN loyalty_level = 'Silver' THEN 1 ELSE 0 END) AS silver,
+    SUM(CASE WHEN loyalty_level = 'Bronze' THEN 1 ELSE 0 END) AS bronze,
+    COUNT(*) AS total_customers
+FROM customers
+GROUP BY city
+ORDER BY gold DESC, city ASC;
