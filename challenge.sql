@@ -55,3 +55,17 @@ JOIN employees   e2  ON e2.department_id = e.department_id
 GROUP BY e.id
 HAVING e.salary > dept_avg_salary
 ORDER BY d.name ASC, e.salary DESC;
+
+-- ============================================================
+-- TASK 4 — Cities with the Most Gold Loyalty Customers
+-- ============================================================
+ 
+SELECT
+    city,
+    COUNT(*) AS gold_customer_count
+FROM customers
+WHERE loyalty_level = 'Gold'
+GROUP BY city
+ORDER BY gold_customer_count DESC, city ASC;
+ 
+ 
