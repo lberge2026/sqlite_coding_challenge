@@ -36,4 +36,22 @@ GROUP BY p.category
 ORDER BY revenue DESC;
 
 -- ============================================================
+-- TASK 3 — Employees with Salary Above Department Average
+-- Approach: self-join employees to itself on department_id so
+-- that AVG(e2.salary) produces the average for every member of
+-- the same department. HAVING then compares the individual
+-- employee salary to that computed average.
+-- ============================================================
 
+SELECT
+    e.first_name,
+    e.last_name,
+    d.name                        AS department_name,
+    e.salary                      AS employee_salary,
+    ROUND(AVG(e2.salary), 2)      AS dept_avg_salary
+FROM employees   e
+JOIN departments d   ON d.id          = e.department_id
+JOIN employees   e2  ON e2.department_id = e.department_id
+GROUP BY e.id
+HAVING e.salary > dept_avg_salary
+ORDER BY d.name ASC, e.salary DESC;
