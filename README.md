@@ -1,5 +1,6 @@
 
 Project Title: Relational-Database-Analytics-with-SQLite
+
 A SQL-based business intelligence project analyzing transactional retail data using SQLite. Queries span customer lifetime value, product category revenue, compensation benchmarking, and geographic loyalty segmentation — producing actionable insights from a normalized relational database.
 
 Technologies Used
